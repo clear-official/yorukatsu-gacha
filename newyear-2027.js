@@ -7,6 +7,7 @@
       id: 'daikichi',
       name: '大吉',
       points: 100,
+      code: 'DAI2027',
       weight: 1,
       verse: '新しい年の始まりに、穏やかな追い風が吹きます。',
     }),
@@ -14,6 +15,7 @@
       id: 'daidaikichi',
       name: '大大吉',
       points: 200,
+      code: 'DAIDAI2027',
       weight: 1,
       verse: '願っていたことが、形になって近づいてきます。',
     }),
@@ -21,15 +23,11 @@
       id: 'tokudaikichi',
       name: '特大吉',
       points: 300,
+      code: 'TOKUDAI27',
       weight: 1,
       verse: '一年の門出に、いちばん大きな福が訪れます。',
     }),
   ]);
-
-  // ハロウィン専用ページと同じく、結果画面に出して問い合わせ窓口へ伝えるコード。
-  // ハロウィン本番コードはシート管理で、このリポジトリには含まれていません。
-  // 正月版の正式コードが決まったら、この値を差し替えてください。
-  var CAMPAIGN_CODE = 'NY2027';
 
   function fortuneWeightTotal() {
     return FORTUNES.reduce(function (sum, fortune) { return sum + fortune.weight; }, 0);
@@ -88,7 +86,6 @@
 
   var api = {
     FORTUNES: FORTUNES,
-    CAMPAIGN_CODE: CAMPAIGN_CODE,
     drawFortune: drawFortune,
     findFortune: findFortune,
     simulate: simulate,
@@ -121,8 +118,9 @@
     page.querySelector('[data-fortune-name]').textContent = fortune.name;
     page.querySelector('[data-fortune-points]').textContent = fortune.points + 'pt';
     page.querySelector('[data-fortune-verse]').textContent = fortune.verse;
-    page.querySelector('[data-code]').textContent = CAMPAIGN_CODE;
-    page.querySelector('[data-result-label]').textContent = fortune.name + '　' + fortune.points + 'pt';
+    page.querySelector('[data-code]').textContent = fortune.code;
+    page.querySelector('[data-slip-code]').textContent = fortune.code;
+    page.querySelector('[data-result-label]').textContent = fortune.name + ' ' + fortune.points + 'pt コード ' + fortune.code;
     slip.setAttribute('data-rank', fortune.id);
   }
 

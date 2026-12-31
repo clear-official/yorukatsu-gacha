@@ -174,7 +174,8 @@ button, a { -webkit-tap-highlight-color: transparent; }
   line-height: 1;
   color: var(--vermilion);
 }
-.slip[data-rank="daidaikichi"] .slip__name { font-size: 34px; }
+.slip[data-rank="daidaikichi"] .slip__name { font-size: 32px; letter-spacing: .12em; }
+.slip__name { white-space: nowrap; }
 .slip[data-rank="tokudaikichi"] .slip__name { font-size: 30px; color: #7a1f1a; }
 .slip__points {
   margin: 12px 0 0;
@@ -183,13 +184,20 @@ button, a { -webkit-tap-highlight-color: transparent; }
   letter-spacing: .08em;
   color: #6a4a22;
 }
+.slip__code {
+  margin: 8px 0 0;
+  font-family: var(--serif);
+  font-size: 12px;
+  letter-spacing: .08em;
+  color: #6a4a22;
+}
 
-.page[data-state="result"] .stage { height: 248px; margin-bottom: 10px; }
+.page[data-state="result"] .stage { height: 268px; margin-bottom: 10px; }
 .page[data-state="result"] .omikuji { margin-top: 0; }
 .page[data-state="result"] .omikuji__art,
 .page[data-state="result"] .stage__floor { opacity: 0; }
 .page[data-state="result"] .slip.is-open {
-  width: 176px; height: 236px; margin-left: -88px;
+  width: 176px; height: 256px; margin-left: -88px;
   top: 8px; transform: none;
 }
 .page[data-state="result"] .hero__lead,
@@ -244,7 +252,15 @@ button, a { -webkit-tap-highlight-color: transparent; }
   color: var(--ink);
   box-shadow: 0 12px 24px #00000033;
 }
-.fortune__label { display: none; }
+.fortune__label {
+  margin: 0 0 8px;
+  font-family: var(--serif);
+  font-size: 16px;
+  letter-spacing: .04em;
+  line-height: 1.6;
+  color: var(--vermilion);
+  text-align: center;
+}
 .fortune__verse {
   margin: 0;
   color: #5c4c3d;
@@ -262,8 +278,8 @@ button, a { -webkit-tap-highlight-color: transparent; }
   background: #fffaf1;
   color: #3b2c22;
   font-family: var(--serif);
-  font-size: 22px;
-  letter-spacing: .12em;
+  font-size: 20px;
+  letter-spacing: .06em;
   text-align: center;
   user-select: all;
 }
@@ -284,8 +300,8 @@ button, a { -webkit-tap-highlight-color: transparent; }
   .hero__title { font-size: 30px; }
   .stage { height: 270px; }
   .omikuji { width: 196px; }
-  .page[data-state="result"] .stage { height: 214px; }
-  .page[data-state="result"] .slip.is-open { height: 204px; }
+  .page[data-state="result"] .stage { height: 230px; }
+  .page[data-state="result"] .slip.is-open { height: 220px; }
   .slip.is-open { height: 200px; }
 }
 

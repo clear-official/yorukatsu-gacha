@@ -11,10 +11,10 @@ const halloween = fs.readFileSync(new URL('../halloween-20000.html', import.meta
 
 test('the three fortunes have equal weight and the advertised points', () => {
   assert.equal(omikuji.FORTUNES.length, 3);
-  assert.deepEqual(omikuji.FORTUNES.map(item => [item.id, item.name, item.points, item.weight]), [
-    ['daikichi', '大吉', 100, 1],
-    ['daidaikichi', '大大吉', 200, 1],
-    ['tokudaikichi', '特大吉', 300, 1],
+  assert.deepEqual(omikuji.FORTUNES.map(item => [item.id, item.name, item.points, item.code, item.weight]), [
+    ['daikichi', '大吉', 100, 'DAI2027', 1],
+    ['daidaikichi', '大大吉', 200, 'DAIDAI2027', 1],
+    ['tokudaikichi', '特大吉', 300, 'TOKUDAI27', 1],
   ]);
   assert.equal(omikuji.fortuneWeightTotal(), 3);
   assert.match(source, /weight: 1/);
@@ -32,6 +32,20 @@ test('300,000 draws land near one third for every fortune', () => {
     assert.ok(Math.abs(count - expected) < 2500, `${fortune.name} count ${count}`);
   }
   assert.equal(counts.daikichi + counts.daidaikichi + counts.tokudaikichi, times);
+});
+
+test('each fortune maps to its own campaign code and the shared placeholder is gone', () => {
+  const codes = omikuji.FORTUNES.map(item => item.code);
+  assert.deepEqual(codes, ['DAI2027', 'DAIDAI2027', 'TOKUDAI27']);
+  assert.equal(new Set(codes).size, 3);
+  assert.equal(omikuji.findFortune('daikichi').code, 'DAI2027');
+  assert.equal(omikuji.findFortune('daidaikichi').code, 'DAIDAI2027');
+  assert.equal(omikuji.findFortune('tokudaikichi').code, 'TOKUDAI27');
+  assert.match(source, /fortune\.name \+ ' ' \+ fortune\.points \+ 'pt コード ' \+ fortune\.code/);
+  assert.match(source, /querySelector\('\[data-code\]'\)\.textContent = fortune\.code/);
+  assert.doesNotMatch(source, /NY2027/);
+  assert.doesNotMatch(html, /NY2027/);
+  assert.doesNotMatch(html + source, /CAMPAIGN_CODE/);
 });
 
 test('the new year page keeps the claim flow and drops Halloween restrictions', () => {
