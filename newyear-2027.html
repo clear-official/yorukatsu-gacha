@@ -16,8 +16,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="newyear-2027.css?v=20270102-4">
-  <script src="newyear-2027.js?v=20270102-4" defer></script>
+  <link rel="stylesheet" href="newyear-2027.css?v=20270102-7">
+  <script src="newyear-2027.js?v=20270102-7" defer></script>
 </head>
 <body>
   <main class="page" data-app data-state="ready">
@@ -65,32 +65,52 @@
       <section class="stage">
         <div class="stage__floor" aria-hidden="true"></div>
         <div class="holder" data-box>
-          <img class="holder__ria" src="assets/images/ria_kimono.png" alt="着物姿のリアちゃんがおみくじ箱を持っています" width="1034" height="1034">
+          <img class="holder__ria" src="assets/images/ria_kimono_miko.png" alt="着物姿のリアちゃんがおみくじ箱を持っています" width="1034" height="1034">
           <div class="omikuji">
-          <svg class="omikuji__art" viewBox="0 0 220 280" role="img" aria-label="おみくじ箱" aria-hidden="true">
-            <g transform="rotate(-18 110 168)" stroke="#243056" stroke-width="3.4" stroke-linejoin="round">
-              <polygon points="78,92 110,74 142,92 142,214 110,232 78,214" fill="#b4332b"/>
-              <polygon points="78,92 52,108 52,230 78,214" fill="#8e2822"/>
-              <polygon points="142,92 168,108 168,230 142,214" fill="#9a2e28"/>
-              <polygon points="52,108 110,90 168,108 142,92 110,74 78,92" fill="#c9a45a"/>
-              <polygon points="52,108 110,126 168,108 110,90" fill="#d7b56a"/>
-              <ellipse cx="110" cy="108" rx="11" ry="6" fill="#3a2418" stroke="#243056" stroke-width="2.6"/>
+          <svg class="omikuji__hands omikuji__hands--back" viewBox="0 0 220 330" aria-hidden="true">
+            <g transform="rotate(-18 110 196)" fill="#f8deda" stroke="#243056" stroke-width="3.4" stroke-linejoin="round" stroke-linecap="round">
+              <path d="M34 88c-8 8-8 22 0 32 6 6 12 14 16 26-2 8 2 16 10 18 8-8 8-22 2-34-4-12-8-22-12-32-4-8-10-12-16-10z"/>
+              <ellipse cx="64" cy="160" rx="16" ry="22"/>
+              <path d="M186 88c8 8 8 22 0 32-6 6-12 14-16 26 2 8-2 16-10 18-8-8-8-22-2-34 4-12 8-22 12-32 4-8 10-12 16-10z"/>
+              <ellipse cx="156" cy="160" rx="16" ry="22"/>
+            </g>
+          </svg>
+          <svg class="omikuji__art" viewBox="0 0 220 330" role="img" aria-label="おみくじ箱" aria-hidden="true">
+            <g transform="rotate(-18 110 196)" stroke="#243056" stroke-width="3.4" stroke-linejoin="round">
+              <polygon points="78,86 110,66 142,86 142,248 110,270 78,248" fill="#b4332b"/>
+              <polygon points="78,86 52,104 52,266 78,248" fill="#8e2822"/>
+              <polygon points="142,86 168,104 168,266 142,248" fill="#9a2e28"/>
+              <polygon points="52,104 110,84 168,104 142,86 110,66 78,86" fill="#c9a45a"/>
+              <polygon points="52,104 110,124 168,104 110,84" fill="#d7b56a"/>
+              <ellipse cx="110" cy="104" rx="11" ry="6" fill="#3a2418" stroke="#243056" stroke-width="2.6"/>
               <g class="omikuji__stick" data-stick>
-                <rect x="103" y="8" width="14" height="102" rx="3" fill="#e2c27a" stroke="#243056" stroke-width="3.2"/>
-                <rect x="103" y="8" width="14" height="26" rx="3" fill="#c44538" stroke="#243056" stroke-width="3.2"/>
+                <rect x="103" y="4" width="14" height="108" rx="3" fill="#e2c27a" stroke="#243056" stroke-width="3.2"/>
+                <rect x="103" y="4" width="14" height="26" rx="3" fill="#c44538" stroke="#243056" stroke-width="3.2"/>
               </g>
-              <path d="M78 104h64v10H78z" fill="#c9a45a"/>
-              <path d="M78 200h64v10H78z" fill="#c9a45a"/>
-              <path d="M78 104 52 120v10l26-16z" fill="#b8924a"/>
-              <path d="M78 200 52 216v10l26-16z" fill="#b8924a"/>
-              <path d="M142 104 168 120v10l-26-16z" fill="#a78445"/>
-              <path d="M142 200 168 216v10l-26-16z" fill="#a78445"/>
-              <rect x="90" y="122" width="40" height="70" fill="#f3e2b0" stroke="#243056" stroke-width="2.8"/>
-              <text x="110" y="140" text-anchor="middle" fill="#8d2a22" font-size="15" font-family="serif" stroke="none">謹</text>
-              <text x="110" y="156" text-anchor="middle" fill="#8d2a22" font-size="15" font-family="serif" stroke="none">賀</text>
-              <text x="110" y="172" text-anchor="middle" fill="#8d2a22" font-size="15" font-family="serif" stroke="none">新</text>
-              <text x="110" y="188" text-anchor="middle" fill="#8d2a22" font-size="15" font-family="serif" stroke="none">年</text>
-              <path d="M58 168c6-7 12-7 18 0M58 180c6-7 12-7 18 0M58 192c6-7 12-7 18 0" fill="none" stroke="#e2c27a" stroke-width="1.6"/>
+              <path d="M78 100h64v10H78z" fill="#c9a45a"/>
+              <path d="M78 232h64v10H78z" fill="#c9a45a"/>
+              <path d="M78 100 52 118v10l26-18z" fill="#b8924a"/>
+              <path d="M78 232 52 250v10l26-18z" fill="#b8924a"/>
+              <path d="M142 100 168 118v10l-26-18z" fill="#a78445"/>
+              <path d="M142 232 168 250v10l-26-18z" fill="#a78445"/>
+              <rect x="90" y="128" width="40" height="86" fill="#f3e2b0" stroke="#243056" stroke-width="2.8"/>
+              <text x="110" y="148" text-anchor="middle" fill="#8d2a22" font-size="15" font-family="serif" stroke="none">謹</text>
+              <text x="110" y="168" text-anchor="middle" fill="#8d2a22" font-size="15" font-family="serif" stroke="none">賀</text>
+              <text x="110" y="188" text-anchor="middle" fill="#8d2a22" font-size="15" font-family="serif" stroke="none">新</text>
+              <text x="110" y="208" text-anchor="middle" fill="#8d2a22" font-size="15" font-family="serif" stroke="none">年</text>
+              <path d="M58 176c6-7 12-7 18 0M58 190c6-7 12-7 18 0M58 204c6-7 12-7 18 0" fill="none" stroke="#e2c27a" stroke-width="1.6"/>
+            </g>
+          </svg>
+          <svg class="omikuji__hands omikuji__hands--front" viewBox="0 0 220 330" aria-hidden="true">
+            <g transform="rotate(-18 110 196)" fill="#f8deda" stroke="#243056" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round">
+              <ellipse cx="70" cy="144" rx="9" ry="7" transform="rotate(-20 70 144)"/>
+              <ellipse cx="74" cy="156" rx="14" ry="7.6" transform="rotate(6 74 156)"/>
+              <ellipse cx="74" cy="170" rx="14" ry="7.6"/>
+              <ellipse cx="72" cy="184" rx="13" ry="7.6"/>
+              <ellipse cx="150" cy="144" rx="9" ry="7" transform="rotate(20 150 144)"/>
+              <ellipse cx="146" cy="156" rx="14" ry="7.6" transform="rotate(-6 146 156)"/>
+              <ellipse cx="146" cy="170" rx="14" ry="7.6"/>
+              <ellipse cx="148" cy="184" rx="13" ry="7.6"/>
             </g>
           </svg>
           <div class="slip" data-slip>

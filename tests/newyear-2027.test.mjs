@@ -55,7 +55,11 @@ test('the new year page keeps the claim flow and drops Halloween restrictions', 
   assert.match(html, /おみくじはお一人様一回です/);
   assert.match(html, /マイページのキャンペーンコードに入力しよう/);
   assert.match(html, /自動でポイントが付与されます/);
-  assert.match(html, /assets\/images\/ria_kimono\.png/);
+  assert.match(html, /assets\/images\/ria_kimono_miko\.png/);
+  assert.equal(fs.existsSync(new URL('../assets/images/ria_kimono.png', import.meta.url)), true);
+  assert.equal(fs.existsSync(new URL('../assets/images/ria_kimono_miko.png', import.meta.url)), true);
+  assert.match(html, /omikuji__hands--front/);
+  assert.match(html, /omikuji__hands--back/);
   assert.match(html, /謹/);
   assert.match(html, /賀/);
   assert.match(html, /新/);

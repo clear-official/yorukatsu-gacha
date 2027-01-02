@@ -89,9 +89,9 @@ button, a { -webkit-tap-highlight-color: transparent; }
   width: min(78vw, 292px); height: min(78vw, 292px);
   transform: translate(-50%, -50%);
   border-radius: 50%;
-  border: 1.5px solid #f0d48acc;
-  background: radial-gradient(circle, #fff6e8cc 0%, #fff6e866 42%, #fff6e800 70%);
-  box-shadow: 0 0 0 8px #fff8ee22;
+  border: 2px solid #f6e2b4;
+  background: radial-gradient(circle, #fffaf2f2 0%, #f4e4c8cc 36%, #d5e3f28a 62%, #d5e3f200 76%);
+  box-shadow: 0 0 0 8px #24305633, 0 0 0 11px #f6e2b466;
 }
 
 .holder {
@@ -110,13 +110,27 @@ button, a { -webkit-tap-highlight-color: transparent; }
 .omikuji {
   position: absolute;
   left: 52%;
-  top: 54%;
-  width: 50%;
+  top: 52%;
+  width: 48%;
   height: auto;
   margin: 0;
   transform: translateX(-50%) rotate(8deg);
   z-index: 2;
+  overflow: visible;
 }
+.omikuji__hands {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+  pointer-events: none;
+}
+.omikuji__hands--back { z-index: 1; }
+.omikuji__art { position: relative; z-index: 2; overflow: visible; }
+.omikuji__hands--front { z-index: 3; }
+.omikuji__hands, .omikuji__art { overflow: visible; }
 .omikuji__stick { transform-box: fill-box; transform-origin: 50% 100%; transition: transform .28s ease; }
 .holder.is-popped .omikuji__stick { transform: translateY(-16px); }
 .omikuji__art { display: block; width: 100%; height: auto; filter: drop-shadow(0 6px 0 #fff8ee88) drop-shadow(0 8px 10px #7a182866); }
@@ -213,6 +227,7 @@ button, a { -webkit-tap-highlight-color: transparent; }
 .page[data-state="result"] .holder { width: 168px; height: 228px; animation: none; }
 .page[data-state="result"] .holder__ria,
 .page[data-state="result"] .omikuji__art,
+.page[data-state="result"] .omikuji__hands,
 .page[data-state="result"] .stage__floor { display: none; }
 .page[data-state="result"] .omikuji {
   position: absolute; left: 0; top: 0; width: 168px; transform: none;
