@@ -63,6 +63,8 @@ test('the new year page keeps the claim flow and drops Halloween restrictions', 
   assert.match(html, /<span>箱を振ると、<\/span><span>大吉・大大吉・特大吉のいずれかが結ばれます。<\/span>/);
   assert.doesNotMatch(html, /omikuji_box_reference/);
   assert.match(html, /<title>CLEAR新春おみくじ<\/title>/);
+  assert.match(html, /backdrop__year">2027/);
+  assert.doesNotMatch(html, /background_reference_banner/);
   assert.match(html, /target="_blank"/);
   assert.doesNotMatch(html, /もう一度引く|夜活占い|1台につき|page_contact|お問い合わせ窓口/);
   assert.doesNotMatch(html, /ハロウィン|halloween|ガチャ|20,000|開催時間外|参加済み|参加状況/);
