@@ -172,6 +172,16 @@
     };
   }
 
+  var APP_STORE_URL = 'https://apps.apple.com/jp/app/id6467590967';
+  var PLAY_STORE_URL = 'https://play.google.com/store/apps/details?id=com.clear.user';
+
+  function claimStoreUrl(ua, platform, maxTouchPoints) {
+    var text = String(ua || '');
+    var ios = /iPhone|iPad|iPod/i.test(text) || (platform === 'MacIntel' && Number(maxTouchPoints) > 1);
+    if (/Android/i.test(text) && !ios) return PLAY_STORE_URL;
+    return APP_STORE_URL;
+  }
+
   var api = {
     FORTUNES: FORTUNES,
     drawFortune: drawFortune,
@@ -180,6 +190,9 @@
     fortuneWeightTotal: fortuneWeightTotal,
     randomIndex: randomIndex,
     createPlayStore: createPlayStore,
+    claimStoreUrl: claimStoreUrl,
+    APP_STORE_URL: APP_STORE_URL,
+    PLAY_STORE_URL: PLAY_STORE_URL,
     DEVICE_KEY: DEVICE_KEY,
     RESULT_KEY: RESULT_KEY,
   };
@@ -288,6 +301,11 @@
     if (action === 'draw') draw();
     if (action === 'copy') copyCode(button);
   });
+
+  var claimLink = page.querySelector('[data-claim-link]');
+  if (claimLink) {
+    claimLink.setAttribute('href', claimStoreUrl(root.navigator.userAgent, root.navigator.platform, root.navigator.maxTouchPoints));
+  }
 
   var savedFortune = playStore.readSavedFortune();
   var previewFortune = findFortune(preview);

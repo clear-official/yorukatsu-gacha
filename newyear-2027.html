@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#1a1612">
-  <meta name="description" content="夜活占いの新春おみくじ。大吉・大大吉・特大吉のいずれかが、同じ確率で出ます。">
-  <title>新春おみくじ｜夜活占い 2027</title>
+  <meta name="description" content="CLEAR新春おみくじ。大吉・大大吉・特大吉のいずれかが、同じ確率で出ます。">
+  <title>CLEAR新春おみくじ</title>
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-YEXY7TE0FT"></script>
   <script>
     window.dataLayer = window.dataLayer || [];
@@ -16,8 +16,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="newyear-2027.css?v=20270102-1">
-  <script src="newyear-2027.js?v=20270102-1" defer></script>
+  <link rel="stylesheet" href="newyear-2027.css?v=20270102-2">
+  <script src="newyear-2027.js?v=20270102-2" defer></script>
 </head>
 <body>
   <main class="page" data-app data-state="ready">
@@ -29,16 +29,17 @@
 
     <div class="page__inner">
       <header class="hero">
-        <p class="hero__brand">夜活占い</p>
         <p class="hero__year">令和九年　元旦</p>
-        <h1 class="hero__title">新春おみくじ</h1>
+        <h1 class="hero__title">CLEAR新春おみくじ</h1>
         <p class="hero__lead">箱を振ると、大吉・大大吉・特大吉のいずれかが結ばれます。</p>
       </header>
 
-      <section class="stage" aria-hidden="true">
-        <div class="stage__floor"></div>
-        <div class="omikuji" data-box>
-          <svg class="omikuji__art" viewBox="0 0 280 340" role="img" aria-label="おみくじ箱">
+      <section class="stage">
+        <div class="stage__floor" aria-hidden="true"></div>
+        <div class="holder" data-box>
+          <img class="holder__ria" src="assets/images/ria_kimono.png" alt="着物姿のリアちゃんがおみくじ箱を持っています" width="1034" height="1034">
+          <div class="omikuji">
+          <svg class="omikuji__art" viewBox="0 0 280 340" role="img" aria-label="おみくじ箱" aria-hidden="true">
             <defs>
               <linearGradient id="wood-front" x1="0" y1="0" x2="1" y2="0">
                 <stop offset="0" stop-color="#5c301f"/>
@@ -96,13 +97,14 @@
               <p class="slip__code" data-slip-code></p>
             </div>
           </div>
+          </div>
         </div>
       </section>
 
       <section class="panel" aria-live="polite" aria-atomic="true">
         <div class="view" data-view="ready">
           <button class="button button--draw" type="button" data-action="draw">おみくじを引く</button>
-          <p class="panel__note">おみくじは1台につき1回です。</p>
+          <p class="panel__note">おみくじはお一人様一回です。</p>
         </div>
 
         <div class="view" data-view="drawing" hidden>
@@ -120,10 +122,10 @@
                 <button class="copy" type="button" data-action="copy" aria-label="キャンペーンコードをコピー">コピー</button>
               </div>
               <p class="reward__feedback" data-copy-feedback></p>
-              <a class="button button--claim" href="https://app-clear.com/open?act=page_contact">ポイントを受け取る</a>
-              <p class="reward__help">お問い合わせ窓口でキャンペーンコードと、<br>表示されたポイントをお伝えください。<br>コード確認後ポイントを加算いたします。</p>
+              <a class="button button--claim" data-claim-link href="https://apps.apple.com/jp/app/id6467590967" target="_blank" rel="noopener noreferrer">ポイントを受け取る</a>
+              <p class="reward__help">マイページのキャンペーンコードに入力しよう。<br>自動でポイントが付与されます。</p>
             </div>
-            <p class="panel__note panel__note--result">おみくじは1台につき1回です。</p>
+            <p class="panel__note panel__note--result">おみくじはお一人様一回です。</p>
           </article>
         </div>
       </section>
