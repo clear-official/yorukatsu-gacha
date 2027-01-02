@@ -16,8 +16,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="newyear-2027.css?v=20270102-2">
-  <script src="newyear-2027.js?v=20270102-2" defer></script>
+  <link rel="stylesheet" href="newyear-2027.css?v=20270102-3">
+  <script src="newyear-2027.js?v=20270102-3" defer></script>
 </head>
 <body>
   <main class="page" data-app data-state="ready">
@@ -31,7 +31,7 @@
       <header class="hero">
         <p class="hero__year">令和九年　元旦</p>
         <h1 class="hero__title">CLEAR新春おみくじ</h1>
-        <p class="hero__lead">箱を振ると、大吉・大大吉・特大吉のいずれかが結ばれます。</p>
+        <p class="hero__lead"><span>箱を振ると、</span><span>大吉・大大吉・特大吉のいずれかが結ばれます。</span></p>
       </header>
 
       <section class="stage">
@@ -39,54 +39,31 @@
         <div class="holder" data-box>
           <img class="holder__ria" src="assets/images/ria_kimono.png" alt="着物姿のリアちゃんがおみくじ箱を持っています" width="1034" height="1034">
           <div class="omikuji">
-          <svg class="omikuji__art" viewBox="0 0 280 340" role="img" aria-label="おみくじ箱" aria-hidden="true">
-            <defs>
-              <linearGradient id="wood-front" x1="0" y1="0" x2="1" y2="0">
-                <stop offset="0" stop-color="#5c301f"/>
-                <stop offset="0.35" stop-color="#8a4c30"/>
-                <stop offset="0.7" stop-color="#6e3a24"/>
-                <stop offset="1" stop-color="#4a2618"/>
-              </linearGradient>
-              <linearGradient id="wood-left" x1="0" y1="0" x2="1" y2="0">
-                <stop offset="0" stop-color="#3f2116"/>
-                <stop offset="1" stop-color="#5a2e1e"/>
-              </linearGradient>
-              <linearGradient id="wood-right" x1="0" y1="0" x2="1" y2="0">
-                <stop offset="0" stop-color="#4a2618"/>
-                <stop offset="1" stop-color="#2f180f"/>
-              </linearGradient>
-              <linearGradient id="wood-lid" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0" stop-color="#a4633d"/>
-                <stop offset="1" stop-color="#6d3b26"/>
-              </linearGradient>
-              <linearGradient id="gold" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0" stop-color="#e8d09a"/>
-                <stop offset="0.5" stop-color="#c4a15a"/>
-                <stop offset="1" stop-color="#8d6c32"/>
-              </linearGradient>
-              <radialGradient id="hole" cx="50%" cy="42%" r="62%">
-                <stop offset="0" stop-color="#140e0b"/>
-                <stop offset="1" stop-color="#3a2418"/>
-              </radialGradient>
-            </defs>
-            <ellipse cx="140" cy="318" rx="72" ry="11" fill="#0d0a08" opacity=".38"/>
-            <polygon points="86,92 140,64 194,92 194,286 140,314 86,286" fill="url(#wood-front)"/>
-            <polygon points="86,92 52,112 52,306 86,286" fill="url(#wood-left)"/>
-            <polygon points="194,92 228,112 228,306 194,286" fill="url(#wood-right)"/>
-            <polygon points="52,112 140,84 228,112 194,92 140,64 86,92" fill="url(#wood-lid)"/>
-            <polygon points="52,112 140,140 228,112 140,84" fill="#7c452c"/>
-            <ellipse cx="140" cy="112" rx="15" ry="7.5" fill="url(#hole)"/>
-            <ellipse cx="140" cy="110.5" rx="10" ry="4.6" fill="#100b09"/>
-            <path d="M86 148h108v8H86z" fill="url(#gold)"/>
-            <path d="M86 248h108v8H86z" fill="url(#gold)"/>
-            <polygon points="86,148 52,168 52,176 86,156" fill="#b8924a"/>
-            <polygon points="86,248 52,268 52,276 86,256" fill="#b8924a"/>
-            <polygon points="194,148 228,168 228,176 194,156" fill="#8d6c32"/>
-            <polygon points="194,248 228,268 228,276 194,256" fill="#8d6c32"/>
-            <rect x="116" y="186" width="48" height="34" fill="#f4ecdc"/>
-            <rect x="118" y="188" width="44" height="30" fill="none" stroke="#c4a15a" stroke-width=".8"/>
-            <text x="140" y="208" text-anchor="middle" fill="#8d2a22" font-size="14" font-family="serif">御籤</text>
-            <path d="M108 78c10-8 22-8 32 0" fill="none" stroke="#d7bc84" stroke-width="1.1" opacity=".45"/>
+          <svg class="omikuji__art" viewBox="0 0 220 280" role="img" aria-label="おみくじ箱" aria-hidden="true">
+            <g transform="rotate(-18 110 168)" stroke="#243056" stroke-width="3.4" stroke-linejoin="round">
+              <polygon points="78,92 110,74 142,92 142,214 110,232 78,214" fill="#b4332b"/>
+              <polygon points="78,92 52,108 52,230 78,214" fill="#8e2822"/>
+              <polygon points="142,92 168,108 168,230 142,214" fill="#9a2e28"/>
+              <polygon points="52,108 110,90 168,108 142,92 110,74 78,92" fill="#c9a45a"/>
+              <polygon points="52,108 110,126 168,108 110,90" fill="#d7b56a"/>
+              <ellipse cx="110" cy="108" rx="11" ry="6" fill="#3a2418" stroke="#243056" stroke-width="2.6"/>
+              <g class="omikuji__stick" data-stick>
+                <rect x="103" y="8" width="14" height="102" rx="3" fill="#e2c27a" stroke="#243056" stroke-width="3.2"/>
+                <rect x="103" y="8" width="14" height="26" rx="3" fill="#c44538" stroke="#243056" stroke-width="3.2"/>
+              </g>
+              <path d="M78 104h64v10H78z" fill="#c9a45a"/>
+              <path d="M78 200h64v10H78z" fill="#c9a45a"/>
+              <path d="M78 104 52 120v10l26-16z" fill="#b8924a"/>
+              <path d="M78 200 52 216v10l26-16z" fill="#b8924a"/>
+              <path d="M142 104 168 120v10l-26-16z" fill="#a78445"/>
+              <path d="M142 200 168 216v10l-26-16z" fill="#a78445"/>
+              <rect x="90" y="122" width="40" height="70" fill="#f3e2b0" stroke="#243056" stroke-width="2.8"/>
+              <text x="110" y="140" text-anchor="middle" fill="#8d2a22" font-size="15" font-family="serif" stroke="none">謹</text>
+              <text x="110" y="156" text-anchor="middle" fill="#8d2a22" font-size="15" font-family="serif" stroke="none">賀</text>
+              <text x="110" y="172" text-anchor="middle" fill="#8d2a22" font-size="15" font-family="serif" stroke="none">新</text>
+              <text x="110" y="188" text-anchor="middle" fill="#8d2a22" font-size="15" font-family="serif" stroke="none">年</text>
+              <path d="M58 168c6-7 12-7 18 0M58 180c6-7 12-7 18 0M58 192c6-7 12-7 18 0" fill="none" stroke="#e2c27a" stroke-width="1.6"/>
+            </g>
           </svg>
           <div class="slip" data-slip>
             <div class="slip__fold"></div>

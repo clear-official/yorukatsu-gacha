@@ -240,17 +240,21 @@
     }
     show('drawing');
     box.classList.add('is-shaking');
-    slip.classList.remove('is-open');
-    slip.classList.add('is-rising');
+    box.classList.remove('is-popped');
+    slip.classList.remove('is-open', 'is-rising', 'is-out');
     root.setTimeout(function () {
       box.classList.remove('is-shaking');
+      box.classList.add('is-popped');
+      slip.classList.add('is-rising');
+    }, 980);
+    root.setTimeout(function () {
       slip.classList.add('is-out');
-    }, 900);
+    }, 1280);
     root.setTimeout(function () {
       slip.classList.add('is-open');
       show('result');
       busy = false;
-    }, 1680);
+    }, 1760);
   }
 
   function draw() {

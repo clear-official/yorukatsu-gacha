@@ -75,11 +75,12 @@ button, a { -webkit-tap-highlight-color: transparent; }
 }
 .hero__lead {
   margin: 12px auto 0;
-  max-width: 18em;
+  max-width: 22em;
   color: #d8cbb8;
   font-size: 13px;
   line-height: 1.8;
 }
+.hero__lead span { display: block; }
 
 .stage {
   position: relative;
@@ -107,14 +108,16 @@ button, a { -webkit-tap-highlight-color: transparent; }
 }
 .omikuji {
   position: absolute;
-  left: 50%;
-  top: 40%;
-  width: 40%;
+  left: 52%;
+  top: 54%;
+  width: 46%;
   height: auto;
   margin: 0;
-  transform: translateX(-50%);
+  transform: translateX(-50%) rotate(8deg);
   z-index: 2;
 }
+.omikuji__stick { transform-box: fill-box; transform-origin: 50% 100%; transition: transform .28s ease; }
+.holder.is-popped .omikuji__stick { transform: translateY(-16px); }
 .omikuji__art { display: block; width: 100%; height: auto; filter: drop-shadow(0 10px 12px #00000066); }
 .holder.is-shaking { animation: holder-shake .11s ease-in-out infinite alternate; }
 @keyframes holder-sway {
@@ -129,7 +132,7 @@ button, a { -webkit-tap-highlight-color: transparent; }
 .slip {
   position: absolute;
   left: 50%;
-  top: 28%;
+  top: 18%;
   width: 34px;
   height: 86px;
   margin-left: -17px;
@@ -319,5 +322,5 @@ button, a { -webkit-tap-highlight-color: transparent; }
 
 @media (prefers-reduced-motion: reduce) {
   .holder, .holder.is-shaking, .slip.is-rising { animation: none; }
-  .slip.is-open, .slip.is-open .slip__sheet { transition: none; }
+  .omikuji__stick, .slip.is-open, .slip.is-open .slip__sheet { transition: none; }
 }
