@@ -50,16 +50,43 @@ test('each fortune maps to its own campaign code and the shared placeholder is g
 
 test('the new year page keeps the claim flow and drops Halloween restrictions', () => {
   assert.match(html, /キャンペーンコード/);
-  assert.match(html, /https:\/\/app-clear\.com\/open\?act=page_contact/);
   assert.match(html, /ポイントを受け取る/);
   assert.match(html, /大吉・大大吉・特大吉/);
-  assert.match(html, /おみくじは1台につき1回です/);
-  assert.doesNotMatch(html, /もう一度引く/);
-  assert.doesNotMatch(html, /ハロウィン|halloween|ガチャ|リアちゃん|20,000|開催時間外|参加済み|参加状況/);
+  assert.match(html, /おみくじはお一人様一回です/);
+  assert.match(html, /マイページのキャンペーンコードに入力しよう/);
+  assert.match(html, /自動でポイントが付与されます/);
+  assert.match(html, /assets\/images\/ria_kimono_miko\.png/);
+  assert.equal(fs.existsSync(new URL('../assets/images/ria_kimono.png', import.meta.url)), true);
+  assert.equal(fs.existsSync(new URL('../assets/images/ria_kimono_miko.png', import.meta.url)), true);
+  assert.match(html, /omikuji__hands--front/);
+  assert.match(html, /omikuji__hands--back/);
+  assert.match(html, /謹/);
+  assert.match(html, /賀/);
+  assert.match(html, /新/);
+  assert.match(html, /年/);
+  assert.match(html, /<span>箱を振ると、<\/span><span>大吉・大大吉・特大吉のいずれかが結ばれます。<\/span>/);
+  assert.doesNotMatch(html, /omikuji_box_reference/);
+  assert.match(html, /<title>CLEAR新春おみくじ<\/title>/);
+  assert.match(html, /backdrop__year">2027/);
+  assert.doesNotMatch(html, /background_reference_banner/);
+  assert.match(html, /target="_blank"/);
+  assert.doesNotMatch(html, /もう一度引く|夜活占い|1台につき|page_contact|お問い合わせ窓口/);
+  assert.doesNotMatch(html, /ハロウィン|halloween|ガチャ|20,000|開催時間外|参加済み|参加状況/);
   assert.match(source, /localStorage/);
   assert.doesNotMatch(source, /GAS_WEB_APP_URL|already_played|halloween-2026/);
   assert.match(halloween, /data-event="halloween-20000"/);
   assert.match(halloween, /20,000pt/);
+});
+
+test('claim links go to the matching store and open in a new tab', () => {
+  assert.equal(omikuji.claimStoreUrl('Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X)', 'iPhone', 5), omikuji.APP_STORE_URL);
+  assert.equal(omikuji.claimStoreUrl('Mozilla/5.0 (iPad; CPU OS 17_0 like Mac OS X)', 'iPad', 5), omikuji.APP_STORE_URL);
+  assert.equal(omikuji.claimStoreUrl('Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15)', 'MacIntel', 5), omikuji.APP_STORE_URL);
+  assert.equal(omikuji.claimStoreUrl('Mozilla/5.0 (Linux; Android 14)', 'Linux armv8l', 5), omikuji.PLAY_STORE_URL);
+  assert.equal(omikuji.claimStoreUrl('Mozilla/5.0 (Windows NT 10.0; Win64; x64)', 'Win32', 0), omikuji.APP_STORE_URL);
+  assert.equal(omikuji.PLAY_STORE_URL, 'https://play.google.com/store/apps/details?id=com.clear.user');
+  assert.equal(omikuji.APP_STORE_URL, 'https://apps.apple.com/jp/app/id6467590967');
+  assert.match(html, /rel="noopener noreferrer"/);
 });
 
 test('one device can draw only once and a later visit restores the first result', () => {
