@@ -84,6 +84,94 @@
     return counts;
   }
 
+  var DEVICE_KEY = 'newyear_2027_device_id';
+  var RESULT_KEY = 'newyear_2027_result';
+  var DEVICE_ID_PATTERN = /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/;
+
+  function memoryStorage() {
+    var data = {};
+    return {
+      getItem: function (key) { return Object.prototype.hasOwnProperty.call(data, key) ? data[key] : null; },
+      setItem: function (key, value) { data[key] = String(value); },
+    };
+  }
+
+  function browserStorage() {
+    try {
+      if (root.localStorage) return root.localStorage;
+    } catch (e) {}
+    return memoryStorage();
+  }
+
+  function createDeviceId() {
+    if (root.crypto && typeof root.crypto.randomUUID === 'function') return root.crypto.randomUUID();
+    if (root.crypto && root.crypto.getRandomValues) {
+      var bytes = new Uint8Array(16);
+      root.crypto.getRandomValues(bytes);
+      bytes[6] = (bytes[6] & 15) | 64;
+      bytes[8] = (bytes[8] & 63) | 128;
+      var hex = Array.from(bytes, function (value) { return ('0' + value.toString(16)).slice(-2); }).join('');
+      return hex.slice(0, 8) + '-' + hex.slice(8, 12) + '-4' + hex.slice(13, 16) + '-' +
+        ((parseInt(hex.charAt(16), 16) & 3) | 8).toString(16) + hex.slice(17, 20) + '-' + hex.slice(20);
+    }
+    return '00000000-0000-4000-8000-000000000000';
+  }
+
+  function createPlayStore(storage) {
+    var store = storage || browserStorage();
+
+    function getDeviceId() {
+      var id = '';
+      try { id = String(store.getItem(DEVICE_KEY) || '').toLowerCase(); } catch (e) {}
+      if (!DEVICE_ID_PATTERN.test(id)) {
+        id = createDeviceId().toLowerCase();
+        try { store.setItem(DEVICE_KEY, id); } catch (e) {}
+      }
+      return id;
+    }
+
+    function readSavedFortune() {
+      var raw = '';
+      try { raw = store.getItem(RESULT_KEY) || ''; } catch (e) { return null; }
+      if (!raw) return null;
+      try {
+        var saved = JSON.parse(raw);
+        var fortune = findFortune(saved && saved.fortuneId);
+        if (!fortune || saved.deviceId !== getDeviceId()) return null;
+        if (saved.points !== fortune.points || saved.code !== fortune.code) return null;
+        return fortune;
+      } catch (e) {
+        return null;
+      }
+    }
+
+    function saveFortune(fortune) {
+      try {
+        store.setItem(RESULT_KEY, JSON.stringify({
+          deviceId: getDeviceId(),
+          fortuneId: fortune.id,
+          points: fortune.points,
+          code: fortune.code,
+        }));
+      } catch (e) {}
+    }
+
+    function play(randomUint32) {
+      var saved = readSavedFortune();
+      if (saved) return { fortune: saved, alreadyPlayed: true };
+      var fortune = drawFortune(randomUint32);
+      saveFortune(fortune);
+      return { fortune: fortune, alreadyPlayed: false };
+    }
+
+    return {
+      getDeviceId: getDeviceId,
+      readSavedFortune: readSavedFortune,
+      saveFortune: saveFortune,
+      play: play,
+    };
+  }
+
   var api = {
     FORTUNES: FORTUNES,
     drawFortune: drawFortune,
@@ -91,6 +179,9 @@
     simulate: simulate,
     fortuneWeightTotal: fortuneWeightTotal,
     randomIndex: randomIndex,
+    createPlayStore: createPlayStore,
+    DEVICE_KEY: DEVICE_KEY,
+    RESULT_KEY: RESULT_KEY,
   };
 
   if (typeof module === 'object' && module.exports) module.exports = api;
@@ -106,6 +197,7 @@
   var reduceMotion = root.matchMedia && root.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var busy = false;
   var preview = new URLSearchParams(root.location.search).get('preview');
+  var playStore = createPlayStore();
 
   function show(state) {
     page.setAttribute('data-state', state);
@@ -149,18 +241,14 @@
   }
 
   function draw() {
-    if (busy || page.getAttribute('data-state') === 'drawing') return;
+    if (busy || page.getAttribute('data-state') !== 'ready') return;
+    var saved = playStore.readSavedFortune();
+    if (saved) {
+      reveal(saved, true);
+      return;
+    }
     busy = true;
-    reveal(drawFortune(), false);
-  }
-
-  function reset() {
-    busy = false;
-    box.classList.remove('is-shaking');
-    slip.classList.remove('is-rising', 'is-out', 'is-open');
-    slip.removeAttribute('data-rank');
-    page.querySelector('[data-copy-feedback]').textContent = '';
-    show('ready');
+    reveal(playStore.play().fortune, false);
   }
 
   function copyCode(button) {
@@ -198,11 +286,12 @@
     if (!button) return;
     var action = button.getAttribute('data-action');
     if (action === 'draw') draw();
-    if (action === 'again') reset();
     if (action === 'copy') copyCode(button);
   });
 
+  var savedFortune = playStore.readSavedFortune();
   var previewFortune = findFortune(preview);
-  if (previewFortune) reveal(previewFortune, true);
+  if (savedFortune) reveal(savedFortune, true);
+  else if (previewFortune) reveal(previewFortune, true);
   else show('ready');
 }(typeof window !== 'undefined' ? window : globalThis));

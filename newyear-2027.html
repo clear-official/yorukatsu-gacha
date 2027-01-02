@@ -16,8 +16,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="newyear-2027.css?v=20270101-2">
-  <script src="newyear-2027.js?v=20270101-2" defer></script>
+  <link rel="stylesheet" href="newyear-2027.css?v=20270102-1">
+  <script src="newyear-2027.js?v=20270102-1" defer></script>
 </head>
 <body>
   <main class="page" data-app data-state="ready">
@@ -102,7 +102,7 @@
       <section class="panel" aria-live="polite" aria-atomic="true">
         <div class="view" data-view="ready">
           <button class="button button--draw" type="button" data-action="draw">おみくじを引く</button>
-          <p class="panel__note">どなたでも引けます。結果は毎回、同じ確率です。</p>
+          <p class="panel__note">おみくじは1台につき1回です。</p>
         </div>
 
         <div class="view" data-view="drawing" hidden>
@@ -123,7 +123,7 @@
               <a class="button button--claim" href="https://app-clear.com/open?act=page_contact">ポイントを受け取る</a>
               <p class="reward__help">お問い合わせ窓口でキャンペーンコードと、<br>表示されたポイントをお伝えください。<br>コード確認後ポイントを加算いたします。</p>
             </div>
-            <button class="button button--again" type="button" data-action="again">もう一度引く</button>
+            <p class="panel__note panel__note--result">おみくじは1台につき1回です。</p>
           </article>
         </div>
       </section>
